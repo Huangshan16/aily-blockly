@@ -1,0 +1,7 @@
+[2026-03-04 00:25:25.296] [info]  日志系统已初始化，日志文件路径: /mnt/e/aily-blockly/~/.config/aily-project/logs/app.log
+[2026-03-04 00:25:25.312] [info]  已将默认配置文件复制到用户目录: ~/.config/aily-project/config.json
+[2026-03-04 00:25:25.331] [info]  [节点检测] 检测最快URL列表: [ 'https://aapi.diandeng.tech', 'https://api.aily.pro' ]
+[2026-03-04 00:25:25.530] [info]  跳过自动更新初始化: dev-mode
+[2026-03-04 00:25:26.604] [info]  页面加载完成
+[2026-03-04 00:25:27.036] [info]  渲染进程已就绪
+[2026-03-04 00:25:30.408] [info]  [节点检测] 检测到最优区域: China (cn)

@@ -5,6 +5,8 @@
 
 ## 开发&&打包  
 
+Windows 首次启动可直接参考：[docs/start-windows.md](./docs/start-windows.md)
+
 **依赖安装**
 ```
 git clone https://github.com/ailyProject/aily-blockly.git

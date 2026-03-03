@@ -1,10 +1,58 @@
-const { app, BrowserWindow, ipcMain, dialog, screen, shell } = require("electron");
-// 添加autoUpdater引入
-const { autoUpdater, CancellationToken } = require('electron-updater');
+/**
+ * [INPUT]: 依赖 electron 的 app/ipcMain，按需依赖 electron-updater 与 electron-log
+ * [OUTPUT]: 对外提供 registerUpdaterHandlers，用于注册桌面端更新相关 IPC
+ * [POS]: electron 模块的自动更新接入层，负责把开发环境与打包环境的更新行为收敛到统一入口
+ * [PROTOCOL]: 变更时更新此头部，然后检查 AGENT.md
+ */
+
+const { app, ipcMain } = require("electron");
 
 let cancellationToken = null;
+
+function isValidSemver(version) {
+  return /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/.test(version);
+}
+
+function registerDisabledUpdaterHandlers(reason) {
+  ipcMain.handle('check-for-updates', async () => ({
+    status: 'disabled',
+    reason,
+    version: app.getVersion()
+  }));
+  ipcMain.handle('start-download', async () => ({
+    status: 'disabled',
+    reason
+  }));
+  ipcMain.handle('cancel-download', async () => ({
+    status: 'disabled',
+    reason
+  }));
+  ipcMain.on('quit-and-install', () => {});
+}
+
+function getUpdaterRuntime() {
+  const appVersion = app.getVersion();
+  const isDev = process.env.DEV === 'true' || process.env.DEV === true || !app.isPackaged;
+  if (isDev) {
+    return { disabledReason: 'dev-mode' };
+  }
+  if (!isValidSemver(appVersion)) {
+    return { disabledReason: `invalid-version:${appVersion}` };
+  }
+
+  return require('electron-updater');
+}
+
 // 添加自动更新处理函数
 function registerUpdaterHandlers(mainWindow) {
+  const updaterRuntime = getUpdaterRuntime();
+  if (updaterRuntime.disabledReason) {
+    console.log('跳过自动更新初始化:', updaterRuntime.disabledReason);
+    registerDisabledUpdaterHandlers(updaterRuntime.disabledReason);
+    return;
+  }
+
+  const { autoUpdater, CancellationToken } = updaterRuntime;
 
   // 强制使用开发环境配置
   // if (process.env.DEV === 'true' || process.env.DEV === true) {

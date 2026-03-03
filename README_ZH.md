@@ -40,6 +40,7 @@ aily Blockly是aily Project下的blockly IDE，前期面向非专业用户提供
 ## 文档
 [使用文档](https://aily.pro/doc)  
 [库适配文档](https://github.com/ailyProject/aily-blockly-libraries/blob/main/%E5%BA%93%E8%A7%84%E8%8C%83.md)  
+[Windows 启动文档](./docs/start-windows.md)  
 [软件开发文档](./develop.md)  
 
 ## 相关仓库
